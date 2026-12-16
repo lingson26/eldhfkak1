@@ -1,11 +1,41 @@
-# 링스온 커뮤니티 디오라마
+# 커뮤니티 디오라마: design reference
 
-층별로 잘라 본 링스온 커뮤니티 미니어처 웹 시안입니다.
+This is a design mockup created in a visual design tool, exported as a
+standalone page. Treat it as a REFERENCE MOCKUP, not production code:
+the markup and inline styles carry the design's precise values — colors,
+font sizes, spacing, radii, shadows, layout — which an implementation
+should replicate faithfully in its own components and styling system
+rather than copy wholesale.
 
-## GitHub Pages로 공개하기
-1. 이 폴더의 파일 전체(index.html, images 폴더, .nojekyll)를 저장소 맨 위에 올립니다.
-2. Settings → Pages → Branch: `main` / `(root)` → Save
-3. 1~2분 뒤 `https://<아이디>.github.io/<저장소이름>/` 에서 열립니다.
+## Contents
 
-## 홈페이지(가비아 등)에 넣기
-`embed.html` 의 코드에서 주소를 바꿔 붙여넣으세요.
+- `Diorama.dc.html` — the artboard (a Design Component: an `<x-dc>`
+  template + a small logic class). The values to replicate live in its
+  inline `style="…"` attributes and the `<helmet><style>` block.
+- `assets/` — files uploaded to the design (images, fonts, media)
+- `support.js`, `vendor/` — what the page needs to run in a browser; not part
+  of the design.
+
+## Uploaded files
+
+Images, fonts and media uploaded to the design are written once each under
+`assets/` — 31 in this export — and the exported files refer to them there. A
+reference a script puts together while the page runs (for example
+`"/_blob/" + id`) is not rewritten and does not load from this folder.
+
+## Google Fonts
+
+Loaded from Google while online only (offline, text in them uses a fallback
+font): Noto Sans KR.
+
+## Viewing
+
+Extract the .zip, then double-click `Diorama.dc.html`. What it links on the web
+loads only while online. Files ending in .jsx need a compiler from the web, so
+parts of the page built from them work only while online.
+
+Opened that way, the page shows the design as it was exported. If part of it
+stays blank, it may load module scripts, a script over 2 MB, or files of its
+own. To see those, or your own edits to these files, open it through a local
+web server: for example, run `python3 -I -m http.server --bind localhost` in
+this folder, open http://localhost:8000 and click `Diorama.dc.html`.
